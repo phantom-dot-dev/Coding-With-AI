@@ -59,6 +59,7 @@ Claude and all other coding harness has limited context window. So it's better t
 
 - Check context usages with "/context"
 - Clear context with "/clear"
+- keep the context as summary with "/compact" 
 
 1. Create the design system first
     - start with plan mode
@@ -86,7 +87,7 @@ Extras:
 Apply the plan mode suggestion, check android studio's suggestion with updated library version, apply those and build the project manually on the android studio.
 
 
-### Building the design system in code:
+### Building the design system in code (Phase 2):
 Start with plan mode, and prompt like
 
 * "Create a plna for setting up the design system for this app, which involve colors, typography <font-1> and <font-2> and linking everything together in a single dark theme Material 3 theme object. Also ask me further question to clarify this."
@@ -99,6 +100,12 @@ If there's some garbage code written by the agent, fix immediately and never kee
 * "All good, except I notice some code at <line-or-function-name> are not doing the expected thing, fix it by <little-in-depth-instruction>"
 
 Check again if that fixed and move to the next steep.
+
+
+### Phase 3 (Code the domain layer):
+The `domain layer` is the inner most layer for any given project, and all UI elements depends on this through ViewModel layer.
+
+* domain layer : an optional middle layer between the UI (presentation = UI + ViewModel) layer and the data layer that encapsulates business logic and reusable rules. Domain layer is organized using single purpose use case (or interaction)
 
 ### Check the dependency (gradle):
 After implementing the plan mode, check if all dependencies are in there and all are with the latest/supported version. Android studio will highlight automatically
